@@ -1,0 +1,113 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #09265d, #2a5298);
+  color: rgb(255, 255, 255);
+}
+/* ---- BIG STAR FIELD LAYER ---- */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+
+  background-image:
+    radial-gradient(4px 4px at 50px 60px, white, transparent),
+    radial-gradient(5px 5px at 250px 150px, #e6f2ff, transparent),
+    radial-gradient(4px 4px at 600px 300px, white, transparent),
+    radial-gradient(5px 5px at 900px 500px, #bbddff, transparent),
+    radial-gradient(4px 4px at 1200px 800px, white, transparent),
+    radial-gradient(6px 6px at 1400px 400px, #e0eeff, transparent);
+
+  animation: star-move 100s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ---- SECOND STAR LAYER (BIG & BRIGHT) ---- */
+body::after {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+
+  background-image:
+    radial-gradient(10px 10px at 300px 100px, #fff, transparent),
+    radial-gradient(7px 7px at 700px 400px, #d5e8ff, transparent),
+    radial-gradient(6px 6px at 1100px 600px, #cfe2ff, transparent),
+    radial-gradient(10px 10px at 1400px 900px, #ffffff, transparent),
+    /* --- HUGE MOON --- */
+    radial-gradient(100px 100px at 85% 20%, #f7f7ff, #ccd5ff 40%, transparent 90%);
+
+  animation: star-move 100s linear infinite;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* ---- Background drifting animation ---- */
+@keyframes star-move {
+  from { transform: translateY(0); }
+  to   { transform: translateY(900px); }
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  background: rgba(234, 119, 192, 0.961);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background: rgb(255, 255, 255);
+}
+
+.tab-btn {
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+  background-color: #34495e;
+  color: rgb(225, 164, 223);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.tab-btn.active {
+  background-color: #1abc9c;
+}
+
+/* Content */
+.content {
+  padding: 32px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.tab-section {
+  display: none;
+  background: rgba(215, 177, 145, 0.1);
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.tab-section.active {
+  display: block;
+}
+
+h2 {
+  color: #d44ce9;
+}
+
+ol, ul {
+  line-height: 1.7;
+}

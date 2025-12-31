@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BASK Virtual Lab</title>
+ <link rel="icon" href="logo.jpg" type="jpg"> 
+  <!-- CSS -->
+  <link rel="stylesheet" href="second.css">
+</head>
+
+<body>
+
+<header style="display:flex; align-items:center; gap:20px; padding:10px; background-color: #2a5298">
+  <img src="logo.jpg" alt="PTU Logo" style="height:200px; width:150px;">
+  <div>
+    <h1 style="margin:0;align-items:center; font-size:42px;">PUDUCHERRY TECHNOLOGICAL UNIVERSITY</h1>
+    <h2 style="margin:0;align-items:center;font-size:30px;">Department of Electronics and Communication Engineering</h2>
+    <h3 style="margin:0;align-items:center; font-size:24px;">Virtual Lab – BASK</h3>
+  </div>
+</header>
+
+
+<!-- TAB BUTTONS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('aim', this)">Aim</button>
+  <button class="tab-btn" onclick="openTab('theory', this)">Theory</button>
+  <button class="tab-btn" onclick="openTab('procedure', this)">Procedure</button>
+  <button class="tab-btn" onclick="openTab('pretest', this)">Pre-Test</button>
+  <button class="tab-btn" onclick="openTab('simulation', this)">Simulation</button>
+  <button class="tab-btn" onclick="openTab('posttest', this)">Post-Test</button>
+  <button class="tab-btn" onclick="openTab('result', this)">Result</button>
+  <button class="tab-btn" onclick="openTab('contributors', this)">Contributors</button>
+</div>
+
+<!-- TAB CONTENT -->
+<div class="content">
+
+  <!-- AIM -->
+  <div id="aim" class="tab-section active">
+    <h2>Aim</h2>
+    <p>
+      <b>
+        To study and generate the Amplitude Shift Keying (ASK) modulated signal
+        and observe the input signal, carrier signal, modulated wave, and
+        demodulated output in a digital communication system.
+      </b>
+    </p>
+  </div>
+
+  <!-- THEORY -->
+  <div id="theory" class="tab-section">
+    <h2>Theory</h2>
+
+    <h3>Introduction</h3>
+    <p>
+      Binary Amplitude Shift Keying (BASK) is a digital modulation technique
+      in which the amplitude of a sinusoidal carrier is varied according to
+      the binary input data. The carrier is transmitted for binary <b>1</b>
+      and suppressed for binary <b>0</b>. Hence, BASK is also known as
+      <b>On–Off Keying (OOK)</b>.
+    </p>
+
+    <h3>Principle of BASK</h3>
+    <p>
+      In BASK modulation, the binary message signal controls a switch or
+      multiplier that allows or blocks the carrier signal.
+    </p>
+
+    <p>Binary 1 → Carrier present</p>
+    <p>Binary 0 → Carrier absent</p>
+
+    <h3>Mathematical Representation</h3>
+    <p><b>c(t) = A cos(2πf<sub>c</sub>t)</b></p>
+    <p><b>s(t) = A · m(t) · cos(2πf<sub>c</sub>t)</b></p>
+
+    <h3>BASK Waveform</h3>
+    <img src="wave.jpg" alt="BASK Waveform" class="theory-img">
+
+    <h3>BASK Block Diagram</h3>
+    <img src="block.png" alt="BASK Block Diagram" class="theory-img">
+
+    <h3>Bandwidth</h3>
+    <p><b>BW = 2R<sub>b</sub></b></p>
+
+    <h3>Error Probability</h3>
+    <p><b>P<sub>e</sub> = Q( √(2E<sub>b</sub> / N<sub>0</sub>) )</b></p>
+
+    <h3>Applications</h3>
+    <p>Optical communication systems</p>
+    <p>RFID systems</p>
+    <p>Infrared remote controls</p>
+    <p>Educational communication labs</p>
+  </div>
+
+  <!-- PROCEDURE -->
+  <div id="procedure" class="tab-section">
+    <h2>Procedure & Instructions</h2>
+
+    <h3>Instructions</h3>
+    <p>1. Set the amplitude in positive value.</p>
+    <p>2. Carrier frequency should be less than 10 kHz.</p>
+    <p>3. Carrier frequency should be 10 times the message frequency.</p>
+    <p>4. Maximum number of bits allowed is 50.</p>
+    <p>5. Input sequence must contain only 1s and 0s.</p>
+
+    <h3>Procedure</h3>
+    <ol>
+      <li>Enter message amplitude and frequency.</li>
+      <li>Enter carrier amplitude and frequency.</li>
+      <li>Enter digital input sequence.</li>
+      <li>Click on “Generate ASK”.</li>
+      <li>Observe the waveforms.</li>
+    </ol>
+  </div>
+
+  <!-- PRETEST -->
+  <div id="pretest" class="tab-section">
+     <h2>Pre-Test (BASK)</h2>
+
+  <form>
+
+    <p><b>Q1.</b> What does BASK stand for?</p>
+    <label><input type="radio" name="pre1"> Binary Amplitude Shift Keying</label><br>
+    <label><input type="radio" name="pre1"> Basic Amplitude Signal Keying</label><br>
+    <label><input type="radio" name="pre1"> Bandwidth Amplitude Shift Keying</label>
+
+    <p><b>Q2.</b> In BASK, which parameter of the carrier is varied?</p>
+    <label><input type="radio" name="pre2"> Frequency</label><br>
+    <label><input type="radio" name="pre2"> Phase</label><br>
+    <label><input type="radio" name="pre2"> Amplitude</label>
+
+    <p><b>Q3.</b> BASK is also known as:</p>
+    <label><input type="radio" name="pre3"> FSK</label><br>
+    <label><input type="radio" name="pre3"> On–Off Keying</label><br>
+    <label><input type="radio" name="pre3"> PSK</label>
+
+    <p><b>Q4.</b> What is transmitted for binary ‘0’?</p>
+    <label><input type="radio" name="pre4"> Full carrier</label><br>
+    <label><input type="radio" name="pre4"> Half carrier</label><br>
+    <label><input type="radio" name="pre4"> No carrier</label>
+
+    <p><b>Q5.</b> Carrier used in BASK is:</p>
+    <label><input type="radio" name="pre5"> Square wave</label><br>
+    <label><input type="radio" name="pre5"> Sinusoidal wave</label><br>
+    <label><input type="radio" name="pre5"> Triangular wave</label>
+
+    <p><b>Q6.</b> BASK is mainly affected by:</p>
+    <label><input type="radio" name="pre6"> Frequency noise</label><br>
+    <label><input type="radio" name="pre6"> Phase noise</label><br>
+    <label><input type="radio" name="pre6"> Amplitude noise</label>
+
+    <p><b>Q7.</b> Which channel is assumed for analysis?</p>
+    <label><input type="radio" name="pre7"> Rayleigh</label><br>
+    <label><input type="radio" name="pre7"> AWGN</label><br>
+    <label><input type="radio" name="pre7"> Rician</label>
+
+    <p><b>Q8.</b> BASK is simplest because:</p>
+    <label><input type="radio" name="pre8"> Low bandwidth</label><br>
+    <label><input type="radio" name="pre8"> Simple transmitter</label><br>
+    <label><input type="radio" name="pre8"> High power efficiency</label>
+
+    <p><b>Q9.</b> BASK is mainly used in:</p>
+    <label><input type="radio" name="pre9"> Cellular systems</label><br>
+    <label><input type="radio" name="pre9"> Satellite systems</label><br>
+    <label><input type="radio" name="pre9"> Optical & RFID systems</label>
+
+    <p><b>Q10.</b> BASK is a type of:</p>
+    <label><input type="radio" name="pre10"> Analog modulation</label><br>
+    <label><input type="radio" name="pre10"> Digital modulation</label><br>
+    <label><input type="radio" name="pre10"> Pulse modulation</label>
+<br>
+    <button type="button" onclick="calculatePreScore()">Submit Pre-Test</button>
+     </form>
+    <div id="preCorrectAnswers" style="margin-top:10px;"></div>
+   <p id="preScore" style="font-weight:bold; margin-top:10px;"></p>
+  
+</div>
+  <!-- SIMULATION -->
+  <div id="simulation" class="tab-section">
+    <h2>Simulation</h2>
+    <iframe
+      src="https://sarangakanimozhi-debug.github.io/bask/"
+      width="100%"
+      height="600"
+      style="border:none;">
+    </iframe>
+  </div>
+
+  <!-- POSTTEST -->
+  <div id="posttest" class="tab-section">
+    <h2>Post-Test</h2>
+      <form>
+
+    <p><b>Q1.</b> What happens when input bit is ‘1’?</p>
+    <label><input type="radio" name="post1"> Carrier is transmitted</label><br>
+    <label><input type="radio" name="post1"> Carrier is suppressed</label><br>
+    <label><input type="radio" name="post1"> Phase is shifted</label>
+
+    <p><b>Q2.</b> What happens when input bit is ‘0’?</p>
+    <label><input type="radio" name="post2"> Carrier present</label><br>
+    <label><input type="radio" name="post2"> Carrier absent</label><br>
+    <label><input type="radio" name="post2"> Frequency doubled</label>
+
+    <p><b>Q3.</b> Receiver uses:</p>
+    <label><input type="radio" name="post3"> Envelope detector</label><br>
+    <label><input type="radio" name="post3"> Phase detector</label><br>
+    <label><input type="radio" name="post3"> Frequency detector</label>
+
+    <p><b>Q4.</b> Decision is made using:</p>
+    <label><input type="radio" name="post4"> Threshold device</label><br>
+    <label><input type="radio" name="post4"> Carrier generator</label><br>
+    <label><input type="radio" name="post4"> Modulator</label>
+
+    <p><b>Q5.</b> Bandwidth of BASK is:</p>
+    <label><input type="radio" name="post5"> Rb</label><br>
+    <label><input type="radio" name="post5"> 2Rb</label><br>
+    <label><input type="radio" name="post5"> 4Rb</label>
+
+    <p><b>Q6.</b> Major disadvantage of BASK:</p>
+    <label><input type="radio" name="post6"> High noise sensitivity</label><br>
+    <label><input type="radio" name="post6"> Complex receiver</label><br>
+    <label><input type="radio" name="post6"> Large bandwidth</label>
+
+    <p><b>Q7.</b> During binary 0, which waveform disappears?</p>
+    <label><input type="radio" name="post7"> Message</label><br>
+    <label><input type="radio" name="post7"> Carrier</label><br>
+    <label><input type="radio" name="post7"> Noise</label>
+
+    <p><b>Q8.</b> BASK is less power efficient than:</p>
+    <label><input type="radio" name="post8"> BPSK</label><br>
+    <label><input type="radio" name="post8"> OOK</label><br>
+    <label><input type="radio" name="post8"> ASK</label>
+
+    <p><b>Q9.</b> Simulation verifies:</p>
+    <label><input type="radio" name="post9"> Frequency modulation</label><br>
+    <label><input type="radio" name="post9"> Phase modulation</label><br>
+    <label><input type="radio" name="post9"> Amplitude shift keying</label>
+
+    <p><b>Q10.</b> Output after demodulation is:</p>
+    <label><input type="radio" name="post10"> Analog signal</label><br>
+    <label><input type="radio" name="post10"> Binary data</label><br>
+    <label><input type="radio" name="post10"> Noise</label>
+<button type="button" onclick="calculatePostScore()">Submit Post-Test</button>
+   </form>
+    <div id="postCorrectAnswers" style="margin-top:10px;"></div>
+  <p id="postScore" style="font-weight:bold; margin-top:10px;"></p>
+   </div>
+
+  <!-- RESULT -->
+  <div id="result" class="tab-section">
+    <h2>Result</h2>
+    <p>The simulated BASK waveform and demodulated output are shown below.</p>
+    <img src="OIP.jpeg" alt="Result Output" class="result-img">
+    <p>
+      Thus, the experiment was successfully performed and verified.
+    </p>
+  </div>
+
+  <!-- CONTRIBUTORS -->
+  <div id="contributors" class="tab-section">
+    <h2>Contributors</h2>
+
+    <h3>Guide</h3>
+    <p>Dr. K. Jayanthi</p>
+    <p>jayanthi@ptuniv.edu.in</p>
+    <p>Department of ECE, PTU</p>
+
+    <h3>Students from the department of ECE</h3>
+    <p>S. Kanimozhi – 2301109050@ptuniv.edu.in</p>
+    <p>S. Kanimozhi – 2301109049@ptuniv.edu.in</p>
+    <p>G. Kavyapriya – 2301109053@ptuniv.edu.in</p>
+    <p>R. Johara Safrina – 2301109045@ptuniv.edu.in</p>
+    <p>E. Dejaaswini – 2301109022@ptuniv.edu.in</p>
+    <p>R. Jayavarshini – 2301108013@ptuniv.edu.in</p>
+    <p>K. R. Saathveka – 2301109047@ptuniv.edu.in</p>
+    <p>R. Gnanasri – 2301109032@ptuniv.edu.in</p>
+  </div>
+</div>
+<!-- JS -->
+<script src="thrid.js"></script>
+</body>
+</html>

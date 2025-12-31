@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Lab: ASK Modulation and Demodulation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Digital Communication Virtual Lab – ASK Modulation</h1>
+  </header>
+<section id="introduction">
+  <p>
+   <section class="lab-info">
+  <h2>Experiment Overview</h2>
+
+  <h3>Aim</h3>
+  <p>
+    <b>To study and generate the Amplitude Shift Keying (ASK) modulated signal and observe the input signal, carrier signal, modulated wave, and demodulated output in a digital communication system.</b>
+  </p>
+
+  <h3>Instructions</h3>
+  <ul>
+    <br><b><i>1. Set the amplitude in positive value.</i></b> 
+   <br><b><i> 2. The carrier frequency should be less than 10K Hz.</i></b>
+   <br><b><i> 3.  carrier frequeny should be 10 times greater than message frequency.</i></b>
+   <br><b><i> 4. the max number of bit is 50 for user sequence generation.</i></b>
+    <br><b><i>5. give the input sequence as 1s and 0s only.</i></b>
+    <br><b><i>6. Lets play with amplitude shift Keying...!</i></b>
+</ul>
+
+  <h3>Procedure</h3>
+  <p>
+    <li><b>=>Enter the message amplitude (Vm) and message frequency (Fm).</b></li>
+    <li><b>=>Enter the carrier amplitude (Vc) and carrier frequency (Fc).</b></li>
+    <li><b>=>Enter the digital input sequence (e.g., 10101001).</b></li>
+    <li><b>=>Click on “Generate ASK”.</b></li>
+    <li><b>=>Observe the square wave input, carrier, ASK modulated signal, and demodulated signal.</b></li>
+  </p>
+</section>
+  </p>
+        
+    </section>
+    <nav>
+        <button onclick="showSection('pn-seq')">random Sequence</button>
+
+  </nav>
+  
+<!-- User Defined Sequence -->
+<section id="pn-seq" class="mod-section hidden">
+  <h2>User Defined ASK Modulation</h2>
+
+  <div class="inputs">
+    <label><br>Message Amplitude (V)  :</label>
+    <input id="msgAmpPN" type="number" value="1">
+
+    <label><br>Message Frequency (Hz) :</label>
+    <input id="msgFreqPN" type="number" value="2">
+
+    <label><br>Carrier Amplitude (V)  :</label>
+    <input id="carAmpPN" type="number" value="5">
+
+    <label><br>Carrier Frequency (Hz) :</label>
+    <input id="carFreqPN" type="number" value="20">
+
+    <label><br>Enter Sequence Length  :</label>
+    <input id="seqLength" type="number" min="1" value="8">
+
+    <label><br>Enter 0/1 Sequence (Example: 10101100):</label>
+    <input id="seqInput" type="text" placeholder="Type binary sequence">
+
+    <button onclick="useUserSequence()">Generate ASK</button>
+  </div>
+
+  <div id="inputPlotPN" class="plot"></div>
+  <div id="carrierPlotPN" class="plot"></div>
+  <div id="modPlotPN" class="plot"></div>
+  <div id="demodPlotPN" class="plot"></div>
+</section>
+
+  
+<!-- Pseudo Random Sequence -->
+<section id="pn-seq" class="mod-section hidden">
+  <h2> Random Binary Sequence (RBS)</h2>
+  <div class="inputs">
+    <button onclick="simulaterandom()">Generate random Sequence</button>
+  </div>
+  <div id="inputPlotPN" class="plot"></div>
+  <div id="carrierPlotPN" class="plot"></div>
+  <div id="modPlotPN" class="plot"></div>
+  <div id="demodPlotPN" class="plot"></div>
+</section>
+
+  
+  <footer>
+    <p>© 2025 Digital Communication Virtual Lab| ECE | PTU</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

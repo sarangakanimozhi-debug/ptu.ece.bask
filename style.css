@@ -1,0 +1,182 @@
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  text-align: center;
+
+  /* Deep galaxy gradient */
+  background: radial-gradient(circle at 20% 20%, #0b1d45, #020a18 60%, #000814);
+  color: #d6e7ff;
+
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ---- BIG STAR FIELD LAYER ---- */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+
+  background-image:
+    radial-gradient(4px 4px at 50px 60px, white, transparent),
+    radial-gradient(5px 5px at 250px 150px, #e6f2ff, transparent),
+    radial-gradient(4px 4px at 600px 300px, white, transparent),
+    radial-gradient(5px 5px at 900px 500px, #bbddff, transparent),
+    radial-gradient(4px 4px at 1200px 800px, white, transparent),
+    radial-gradient(6px 6px at 1400px 400px, #e0eeff, transparent);
+
+  animation: star-move 70s linear infinite;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ---- SECOND STAR LAYER (BIG & BRIGHT) ---- */
+body::after {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+
+  background-image:
+    radial-gradient(8px 8px at 300px 100px, #fff, transparent),
+    radial-gradient(7px 7px at 700px 400px, #d5e8ff, transparent),
+    radial-gradient(6px 6px at 1100px 600px, #cfe2ff, transparent),
+    radial-gradient(8px 8px at 1400px 900px, #ffffff, transparent),
+    /* --- HUGE MOON --- */
+    radial-gradient(250px 250px at 85% 20%, #f7f7ff, #ccd5ff 40%, transparent 70%);
+
+  animation: star-move 90s linear infinite;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* ---- Background drifting animation ---- */
+@keyframes star-move {
+  from { transform: translateY(0); }
+  to   { transform: translateY(900px); }
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  background: #003d80;
+  color: #ffffff;
+  padding: 18px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 10px rgba(0, 0, 50, 0.3);
+}
+
+/* ---------------- NAV BUTTONS ---------------- */
+nav {
+  margin-top: 20px;
+}
+
+nav button {
+  background: #e7a7e1;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  margin: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 4px 8px rgba(255, 123, 0, 0.3);
+}
+
+nav button:hover {
+  background: #cc6300;
+  transform: translateY(-2px);
+}
+
+/* ---------------- MODULE SECTIONS ---------------- */
+.mod-section {
+  margin: 25px auto;
+  width: 92%;
+  background: rgba(27, 26, 26, 0.8);
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 5px 12px rgba(0, 0, 80, 0.18);
+  backdrop-filter: blur(8px);
+  transition: 0.3s ease;
+}
+
+.mod-section:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 90, 0.25);
+}
+
+.hidden {
+  display: none;
+}
+
+.inputs {
+  margin-bottom: 15px;
+}
+
+/* ---------------- REAL-TIME WAVE DISPLAY ---------------- */
+.plot {
+  width: 90%;
+  height: 260px;
+  margin: 20px auto;
+  border-radius: 12px;
+  background: #0a1224;
+  border: 2px solid #5f7290;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon wave glow simulation */
+.plot::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 25px rgba(0, 200, 255, 0.2);
+  pointer-events: none;
+}
+
+/* ---------------- BLOCK DIAGRAM ---------------- */
+
+
+.block:hover {
+  transform: scale(1.05);
+}
+
+.icon {
+  width: 70px;
+  height: 70px;
+}
+
+/* ---------------- SIGNAL FLOW LINE ---------------- */
+#signalLine {
+  position: absolute;
+  top: 60%;
+  left: 6%;
+  height: 6px;
+  width: 0;
+  background: #ff002b;
+  border-radius: 4px;
+  transition: width 4s linear;
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+/* ---------------- MESSAGE DISPLAY ---------------- */
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  margin-top: 40px;
+  background: #00335c;
+  color: white;
+  padding: 12px;
+  font-size: 14px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 30, 0.25);
+}
